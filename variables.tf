@@ -9,6 +9,11 @@ Optional:
     - sharepoint_enabled
     - teams_enabled
     - tenant_id
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +23,12 @@ EOT
     sharepoint_enabled         = optional(bool)
     teams_enabled              = optional(bool)
     tenant_id                  = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

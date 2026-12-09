@@ -7,5 +7,15 @@ resource "azurerm_sentinel_data_connector_office_365" "sentinel_data_connector_o
   sharepoint_enabled         = each.value.sharepoint_enabled
   teams_enabled              = each.value.teams_enabled
   tenant_id                  = each.value.tenant_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
